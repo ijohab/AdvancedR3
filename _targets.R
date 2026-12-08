@@ -5,7 +5,7 @@
 
 # Load packages required to define the pipeline:
 library(targets)
-# library(tarchetypes) # Load other packages as needed.
+library(tarchetypes)
 
 # Set target options:
 tar_option_set(
@@ -48,7 +48,7 @@ tar_option_set(
 tar_source()
 # tar_source("other_functions.R") # Source other scripts as needed.
 
-# Replace the target list below with your own:
+# Start target list:
 list(
   tar_target(
     name     = data_file,
@@ -58,5 +58,9 @@ list(
   tar_target(
     name = cv_risk,
     command = readr::read_csv(data_file, show_col_types = FALSE)
+  ),
+  tar_quarto(
+    name = report,
+    path = "docs/report.qmd"
   )
 )
