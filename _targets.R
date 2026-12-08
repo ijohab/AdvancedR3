@@ -54,5 +54,9 @@ list(
     name     = data_file,
     command  = "data/cv-risk.csv",
     format   = "file"
+  ),
+  tar_target(
+    name = cv_risk,
+    command = readr::read_csv(data_file, show_col_types = FALSE)
   )
 )
