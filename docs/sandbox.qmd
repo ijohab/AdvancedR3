@@ -39,3 +39,7 @@ create_table_descriptive_stats(targets::tar_read(cv_risk))
 
 ## Plot of counts
 
+```{r}
+
+plot_logical_data(cv_risk)
+```

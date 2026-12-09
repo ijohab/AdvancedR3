@@ -26,3 +26,12 @@ cv_risk <- tar_read(cv_risk)
 tar_read(table_descriptive_stats) |>
   knitr::kable()
 ```
+
+## Results: Plot of binary data
+
+```{r}
+#| label: fig-binary_data
+#| fig-cap: "Plot all binary data"
+
+tar_read(fig_binary_data)
+```

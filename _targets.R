@@ -66,6 +66,9 @@ list(
   tar_target(
     name = table_descriptive_stats,
     command = create_table_descriptive_stats(cv_risk)
-
+  ),
+  tar_target(
+    name = fig_binary_data,
+    command = create_fig_binary_data(cv_risk)
   )
 )
