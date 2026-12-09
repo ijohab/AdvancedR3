@@ -9,5 +9,5 @@
 .quarto
 *.html
 *_files
-*targets/meta/meta
+_targets/meta/meta
 _targets.yaml

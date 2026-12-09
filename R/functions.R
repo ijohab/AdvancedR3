@@ -31,3 +31,68 @@ create_fig_binary_data <- function(data) {
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(dplyr::vars(name))
 }
+
+
+#' Model the results
+#'
+#' @param data
+#' @param model
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+fit_model <- function(data = cv_risk, model = outcome_death ~ score2_10y) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      across(where(is.numeric), \(x) as.vector(scale(x)))
+    )
+
+  fitted_model <- glm(
+    formula = model,
+    data = transformed_data,
+    family = binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything()
+    )
+}
+
+
+#' Run all models
+#'
+#' @param data
+#' @param model_list
+#'
+#' @returns A data frame with results from all models -
+#' @export
+#'
+#' @examples
+fit_all_models_ij <- function(data, model_list) {
+  purrr::map(model_list, \(model) fit_model(data, model)) |> purrr::list_rbind()
+}
+
+#' Run all models with list in there
+#'
+#' @param data
+#' @param model_list
+#'
+#' @returns A data frame with results from all models -
+#' @export
+#'
+#' @examples
+fit_all_models <- function(data) {
+  model_list <- list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y,
+    outcome_death ~ score2_10y + age
+  )
+
+  purrr::map(model_list, \(model) fit_model(data, model)) |> purrr::list_rbind()
+}

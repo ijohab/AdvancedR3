@@ -44,34 +44,32 @@ plot_logical_data(cv_risk)
 ```
 
 
-## Building one mode
+## Building one model
 
 test; scale(1:10) |> as.vector()
 
+
+-- moved to functions
 ```{r}
-model <- outcome_death ~ score2_10y
-str(model)
-all.vars(model)
 
-data <- cv_risk
-
-subsetted_data <- data |>
-  select(all.vars(model))
-
-transformed_data <- subsetted_data |>
-  mutate(
-    across(where(is.numeric), \(x) as.vector(scale(x)))
-  )
-
-fitted_model <- glm(
-  formula = model,
-  data = transformed_data,
-  family = binomial(link = logit)
-)
-
-fitted_model |>
-  broom::tidy(exponentiate = TRUE) |>
-  mutate(
-    model = deparse(model, width.cutoff = 200), .before = everything()
-  )
 ```
+
+## Building several models
+
+```{r}
+
+
+model_list <- list(outcome_death ~ score2_10y, 
+                   outcome_death ~ ascvd_pce_10y, 
+                   outcome_death ~ score2_10y + age
+                   ) 
+
+fit_all_models <- function(data, model_list) {
+  purrr::map(model_list, \(model) fit_model(data,model)) |> purrr::list_rbind()
+  }
+
+results <- fit_all_models(cv_risk,model_list)
+
+
+```
+
