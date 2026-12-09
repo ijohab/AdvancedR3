@@ -53,14 +53,25 @@ model <- outcome_death ~ score2_10y
 str(model)
 all.vars(model)
 
-data <- cv_risk 
+data <- cv_risk
 
-subsetted_data <- data |> 
+subsetted_data <- data |>
   select(all.vars(model))
 
-transformed_data <- subsetted_data |> 
+transformed_data <- subsetted_data |>
   mutate(
-    across(where(is.numeric),\(x) as.vector(scale(x)))
+    across(where(is.numeric), \(x) as.vector(scale(x)))
   )
 
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE) |>
+  mutate(
+    model = deparse(model, width.cutoff = 200), .before = everything()
+  )
 ```

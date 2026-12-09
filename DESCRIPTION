@@ -14,7 +14,8 @@ Imports:
     tidyr,
     tidyselect,
     knitr,
-    ggplot2
+    ggplot2,
+    broom
 Suggests: 
     styler,
     usethis
