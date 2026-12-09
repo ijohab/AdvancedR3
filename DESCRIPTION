@@ -13,7 +13,8 @@ Imports:
     targets,
     tidyr,
     tidyselect,
-    knitr
+    knitr,
+    ggplot2
 Suggests: 
     styler,
     usethis

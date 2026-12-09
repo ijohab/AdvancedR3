@@ -35,3 +35,7 @@ cv_risk |>
 ```{r}
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+
+
+## Plot of counts
+
