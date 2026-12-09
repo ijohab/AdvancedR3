@@ -25,3 +25,13 @@ cv_risk |>
   group_by(name) |>
   summarise(across(value, list(mean = mean, sd = sd)))
 ```
+
+## Making a table function
+
+-- Now moved to functions.R
+
+## Then call function with data as above
+
+```{r}
+create_table_descriptive_stats(targets::tar_read(cv_risk))
+```
