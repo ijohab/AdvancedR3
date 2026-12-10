@@ -51,7 +51,6 @@ test; scale(1:10) |> as.vector()
 
 -- moved to functions
 ```{r}
-
 ```
 
 ## Building several models
@@ -59,29 +58,26 @@ test; scale(1:10) |> as.vector()
 Moved to functions -- models inside
 
 ```{r}
-
-
-model_list <- list(outcome_death ~ score2_10y, 
-                   outcome_death ~ ascvd_pce_10y, 
-                   outcome_death ~ score2_10y + age
-                   ) 
+model_list <- list(
+  outcome_death ~ score2_10y,
+  outcome_death ~ ascvd_pce_10y,
+  outcome_death ~ score2_10y + age
+)
 
 fit_all_models <- function(data, model_list) {
-  purrr::map(model_list, \(model) fit_model(data,model)) |> purrr::list_rbind()
-  }
+  purrr::map(model_list, \(model) fit_model(data, model)) |> purrr::list_rbind()
+}
 
-results <- fit_all_models(cv_risk,model_list)
-
+results <- fit_all_models(cv_risk, model_list)
 ```
 
 ```{r}
-tar_read(table_all_results) |> 
+tar_read(table_all_results) |>
   mutate(
-    outcome=word(model,1),
-    predictor=word(model,3),
-    .before=everything()
-  )
-
-
+    adjusted = !is.na(word(model, 4)),
+    estimate = round(estimate, 2),
+    std.error = round(std.error, 2)
+  ) |>
+  filter(!(grepl("Intercept", term))) |>
+  select(outcome, predictor, adjusted, estimate, std.error)
 ```
-

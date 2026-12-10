@@ -91,7 +91,12 @@ fit_all_models <- function(data) {
   model_list <- list(
     outcome_death ~ score2_10y,
     outcome_death ~ ascvd_pce_10y,
-    outcome_death ~ score2_10y + age
+    outcome_any_cv_event ~ score2_10y,
+    outcome_any_cv_event ~ ascvd_pce_10y,
+    outcome_death ~ score2_10y + age + gender + smoking + alcohol_use,
+    outcome_death ~ ascvd_pce_10y + age + gender + smoking + alcohol_use,
+    outcome_any_cv_event ~ score2_10y + age + gender + smoking + alcohol_use,
+    outcome_any_cv_event ~ ascvd_pce_10y + age + gender + smoking + alcohol_use
   )
 
   purrr::map(model_list, \(model) fit_model(data, model)) |>
@@ -99,6 +104,10 @@ fit_all_models <- function(data) {
     dplyr::mutate(
       outcome = stringr::word(model, 1),
       predictor = stringr::word(model, 3),
-      .before = tidyselect::everything()
-    )
+      adjusted = !is.na(stringr::word(model, 4)),
+      estimate = round(estimate, 2),
+      std.error = round(std.error, 2)
+    ) |>
+    dplyr::filter(!(grepl("Intercept", term))) |>
+    dplyr::select(outcome, predictor, adjusted, estimate, std.error)
 }
