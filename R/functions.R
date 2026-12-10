@@ -106,8 +106,9 @@ fit_all_models <- function(data) {
       predictor = stringr::word(model, 3),
       adjusted = !is.na(stringr::word(model, 4)),
       estimate = round(estimate, 2),
-      std.error = round(std.error, 2)
-    ) |>
-    dplyr::filter(!(grepl("Intercept", term))) |>
-    dplyr::select(outcome, predictor, adjusted, estimate, std.error)
+      std.error = round(std.error, 2),
+      model_results = paste0(estimate, " (", std.error, ")")
+    ) #|>
+    #dplyr::filter(!(grepl("Intercept", term))) |>
+    #dplyr::select(outcome, predictor, adjusted, model_results)
 }
