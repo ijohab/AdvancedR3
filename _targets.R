@@ -74,5 +74,9 @@ list(
   tar_target(
     name = table_all_results,
     command = fit_all_models(cv_risk)
+  ),
+  tar_target(
+    name = plot_model_results,
+    command = create_plot_model_results(table_all_results)
   )
 )
