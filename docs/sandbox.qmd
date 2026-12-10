@@ -56,6 +56,8 @@ test; scale(1:10) |> as.vector()
 
 ## Building several models
 
+Moved to functions -- models inside
+
 ```{r}
 
 
@@ -69,6 +71,16 @@ fit_all_models <- function(data, model_list) {
   }
 
 results <- fit_all_models(cv_risk,model_list)
+
+```
+
+```{r}
+tar_read(table_all_results) |> 
+  mutate(
+    outcome=word(model,1),
+    predictor=word(model,3),
+    .before=everything()
+  )
 
 
 ```

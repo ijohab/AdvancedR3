@@ -16,7 +16,8 @@ Imports:
     knitr,
     ggplot2,
     broom,
-    purrr
+    purrr,
+    stringr
 Suggests: 
     styler,
     usethis

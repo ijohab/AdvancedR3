@@ -94,5 +94,11 @@ fit_all_models <- function(data) {
     outcome_death ~ score2_10y + age
   )
 
-  purrr::map(model_list, \(model) fit_model(data, model)) |> purrr::list_rbind()
+  purrr::map(model_list, \(model) fit_model(data, model)) |>
+    purrr::list_rbind() |>
+    dplyr::mutate(
+      outcome = stringr::word(model, 1),
+      predictor = stringr::word(model, 3),
+      .before = tidyselect::everything()
+    )
 }

@@ -3,6 +3,10 @@ data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|dat
 cv_risk|stem|72ddeb539ead81a3|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5455616591s|s15500b|15500|rds|local|vector|||0.87||
 table_descriptive_stats|stem|5548bd46856f78e0|ccf11ef3a393cfb8|dc430e6faa919110|1291134815||t20796.3625759685s|s442b|442|rds|local|vector|||0.25||
 fig_binary_data|stem|64d429fba2257cee|2c0e3e3c9605db69|e54e73bed6fbbef7|-560716701||t20796.3904074759s|s154821b|154821|rds|local|vector|||0.44||
-report|stem|ae59c9da1f98254c|f9b53616c99d0a24|ab090f8ef32e1671|787668912|docs/report.html*docs/report.qmd|t20796.3936476004s|s28165b|28165|file|local|vector|||10.26||
+fit_model|function|536867d8bdecece7
 create_fig_binary_data|function|95b2c28fdcec375a
 create_table_descriptive_stats|function|ce5a733a96771728
+fit_all_models_ij|function|5367f668116e2ccf
+fit_all_models|function|a24b7e3e4f4fb158
+table_all_results|stem|552579e005c07ea2|853756ae3c7528ef|0e11bf6f4c10a9b7|1497569342||t20797.3589415023s|s555b|555|rds|local|vector|||0.64||
+report|stem|fa93d77f68a75d0f|9b973962afbe3d64|b27eaf54c376dbfe|787668912|docs/report.html*docs/report.qmd|t20797.3591911182s|s32831b|32831|file|local|vector|||20.93||

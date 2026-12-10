@@ -35,3 +35,14 @@ tar_read(table_descriptive_stats) |>
 
 tar_read(fig_binary_data)
 ```
+
+
+## Results: All models
+
+```{r}
+#| label: tbl_all_results
+#| tbl-cap: "Results of the logistical regression"
+
+tar_read(table_all_results) |> 
+  knitr::kable()
+```

@@ -70,5 +70,9 @@ list(
   tar_target(
     name = fig_binary_data,
     command = create_fig_binary_data(cv_risk)
+  ),
+  tar_target(
+    name = table_all_results,
+    command = fit_all_models(cv_risk)
   )
 )
